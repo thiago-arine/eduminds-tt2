@@ -88,3 +88,226 @@
 .texto-microlissao p:last-child {
     margin-bottom: 0;
 }
+
+/* Coluna do Quiz */
+.indicador-pergunta {
+    margin: 0 0 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: #0f766e;
+}
+
+.enunciado-pergunta {
+    margin: 0 0 16px;
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.lista-alternativas {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-alternativa {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    text-align: left;
+    padding: 14px 16px;
+    font-size: 0.975rem;
+    font-family: inherit;
+    color: #1f2933;
+    background-color: #ffffff;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.btn-alternativa:hover:not(:disabled) {
+    border-color: #0f766e;
+    background-color: #f0fdfa;
+}
+
+.btn-alternativa:disabled {
+    cursor: default;
+    opacity: 0.92;
+}
+
+.btn-alternativa.correta {
+    background-color: #dcfce7;
+    border: 2px solid #0f766e;
+    color: #064e3b;
+    font-weight: 600;
+}
+
+.btn-alternativa.incorreta {
+    background-color: #fee2e2;
+    border: 2px solid #b91c1c;
+    color: #7f1d1d;
+    font-weight: 600;
+}
+
+.icone-status {
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+/* Feedback */
+.caixa-feedback {
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 0.925rem;
+    font-weight: 500;
+}
+
+.feedback-acerto {
+    background-color: #dcfce7;
+    color: #14532d;
+    border: 1px solid #86efac;
+}
+
+.feedback-erro {
+    background-color: #fef3c7;
+    color: #78350f;
+    border: 1px solid #fbbf24;
+}
+
+/* Botões principais */
+.btn-primario,
+.btn-secundario {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 1rem;
+    font-weight: 700;
+    font-family: inherit;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+.btn-primario {
+    background-color: #0f766e;
+    color: #ffffff;
+    border: 2px solid #0f766e;
+}
+
+.btn-primario:hover {
+    background-color: #115e59;
+    border-color: #115e59;
+}
+
+.btn-proxima {
+    margin-top: 18px;
+}
+
+.btn-secundario {
+    background-color: #ffffff;
+    color: #0f766e;
+    border: 2px solid #0f766e;
+}
+
+.btn-secundario:hover {
+    background-color: #f0fdfa;
+}
+
+button:focus-visible {
+    outline: 3px solid #fbbf24;
+    outline-offset: 2px;
+}
+
+/* Tela 2: Resultado Final */
+.tela-resultado {
+    max-width: 440px;
+    margin: 12px auto 0;
+    text-align: center;
+}
+
+.medalha-placeholder {
+    width: 112px;
+    height: 112px;
+    margin: 0 auto 16px;
+    padding: 12px;
+    border-radius: 50%;
+    background-color: #fef3c7;
+    border: 3px solid #fbbf24;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #78350f;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+.placar-numero {
+    margin: 0;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #0f766e;
+    line-height: 1.1;
+}
+
+.placar-subtitulo {
+    margin: 4px 0 24px;
+    font-size: 1rem;
+    color: #4b5563;
+}
+
+.resumo-respostas {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 28px;
+    text-align: left;
+}
+
+.item-resumo {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 4px;
+    border-bottom: 1px solid #e5e7eb;
+    font-size: 0.975rem;
+}
+
+.texto-acerto {
+    color: #0f766e;
+    font-weight: 600;
+}
+
+.texto-erro {
+    color: #b91c1c;
+    font-weight: 600;
+}
+
+.aviso-trilha {
+    margin: 0 0 16px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background-color: #ccfbf1;
+    color: #064e3b;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.acoes-resultado {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Desktop (largura maior: texto e quiz lado a lado) */
+@media (min-width: 820px) {
+    .layout-licao {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: start;
+    }
+}
