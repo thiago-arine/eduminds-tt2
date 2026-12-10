@@ -2,21 +2,25 @@
   <header class="topo">
     <div class="topo-conteudo">
       <span class="marca">EduMind$</span>
-      <p class="trilha-info">Trilha Primeiros passos - Lição 3 de 8</p>
+      <p class="trilha-info">
+        Trilha Primeiros passos - Lição {{ trilhaContinuada ? 4 : 3 }} de 8
+      </p>
     </div>
 
     <div
       class="barra-progresso"
       role="progressbar"
-      aria-valuenow="3"
+      [attr.aria-valuenow]="trilhaContinuada ? 4 : 3"
       aria-valuemin="1"
       aria-valuemax="8"
       aria-label="Progresso na trilha Primeiros passos">
-      <div class="barra-progresso-fill" style="width: 37.5%"></div>
+      <div class="barra-progresso-fill"
+        [style.width.%]="progressoPercentual"></div>
     </div>
   </header>
 
   <main class="container">
+    @if (!quizFinalizado) {
     <div class="layout-licao">
       <article class="coluna-leitura" aria-labelledby="titulo-licao">
         <h1 id="titulo-licao" class="titulo-licao">Necessidade ou desejo?</h1>
@@ -54,6 +58,107 @@
           </p>
         </div>
       </article>
+
+      <section class="coluna-quiz" aria-labelledby="indicador-pergunta">
+        <p id="indicador-pergunta" class="indicador-pergunta">
+          PERGUNTA {{ indiceAtual + 1 }} DE {{ perguntas.length }}
+        </p>
+
+        <h2 id="enunciado-pergunta" class="enunciado-pergunta">
+          {{ perguntaAtual.enunciado }}
+        </h2>
+
+        <div class="lista-alternativas" role="group"
+          aria-labelledby="enunciado-pergunta">
+          @for (alternativa of perguntaAtual.alternativas; track $index) {
+          <button
+            type="button"
+            class="btn-alternativa"
+            [disabled]="respostaSelecionada !== null"
+            [class.correta]="
+                  respostaSelecionada !== null && $index === perguntaAtual.corretaIndex
+                "
+            [class.incorreta]="
+                  respostaSelecionada === $index && $index !== perguntaAtual.corretaIndex
+                "
+            [attr.aria-pressed]="respostaSelecionada === $index"
+            (click)="selecionarAlternativa($index)">
+            <span>{{ alternativa }}</span>
+
+            @if (respostaSelecionada !== null && $index ===
+            perguntaAtual.corretaIndex) {
+            <span class="icone-status" aria-hidden="true">✓</span>
+            } @else if (
+            respostaSelecionada === $index && $index !==
+            perguntaAtual.corretaIndex
+            ) {
+            <span class="icone-status" aria-hidden="true">✕</span>
+            }
+          </button>
+          }
+        </div>
+
+        <div class="area-feedback" aria-live="polite">
+          @if (respostaSelecionada !== null) {
+          <div
+            class="caixa-feedback"
+            [class.feedback-acerto]="acertouAtual"
+            [class.feedback-erro]="!acertouAtual">
+            {{ acertouAtual ? perguntaAtual.feedbackAcerto :
+            perguntaAtual.feedbackErro }}
+          </div>
+          }
+        </div>
+
+        @if (respostaSelecionada !== null) {
+        <button type="button" class="btn-primario btn-proxima"
+          (click)="proximaPergunta()">
+          {{ indiceAtual < perguntas.length - 1 ? 'Próxima pergunta' :
+          'Ver resultado' }}
+        </button>
+        }
+      </section>
     </div>
+    } @else {
+    <section class="tela-resultado" aria-labelledby="titulo-resultado">
+      <div
+        class="medalha-placeholder"
+        role="img"
+        aria-label="Espaço reservado para ícone de conquista da microlição">
+        <span>Ícone de conquista</span>
+      </div>
+
+      <h1 id="titulo-resultado" class="placar-numero">{{ totalAcertos }} de
+        3</h1>
+      <p class="placar-subtitulo">acertos no quiz</p>
+
+      <ul class="resumo-respostas">
+        @for (acertou of respostasUsuario; track $index) {
+        <li class="item-resumo">
+          <span>Pergunta {{ $index + 1 }}:</span>
+          <span [class.texto-acerto]="acertou" [class.texto-erro]="!acertou">
+            {{ acertou ? '✓ acertou' : 'X errou' }}
+          </span>
+        </li>
+        }
+      </ul>
+
+      @if (trilhaContinuada) {
+      <p class="aviso-trilha" role="status" aria-live="polite">
+        Lição 3 concluída! Você avançou para a Lição 4 de 8 na trilha Primeiros
+        passos.
+      </p>
+      }
+
+      <div class="acoes-resultado">
+        <button type="button" class="btn-primario" (click)="continuarTrilha()">
+          Continuar a trilha
+        </button>
+        <button type="button" class="btn-secundario" (click)="refazerQuiz()">
+          Refazer o quiz
+        </button>
+      </div>
+    </section>
+    }
   </main>
 </div>
