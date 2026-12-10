@@ -62,21 +62,23 @@
     color: #111827;
 }
 
-.ilustracao-placeholder {
-    width: 100%;
-    min-height: 120px;
-    margin: 0 0 18px;
-    padding: 16px;
-    background-color: #ccfbf1;
-    border: 2px dashed #0f766e;
-    border-radius: 12px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    color: #064e3b;
-    font-size: 0.875rem;
-    font-weight: 600;
+/* Ilustração da microlição */
+.ilustracao-box {
+  margin: 0 0 18px;
+  padding: 16px;
+  background-color: #f0fdfa;
+  border: 1.5px solid #99f6e4;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ilustracao-img {
+  width: 100%;
+  max-width: 340px;
+  height: auto;
+  display: block;
 }
 
 .texto-microlissao p {
@@ -229,22 +231,12 @@ button:focus-visible {
     text-align: center;
 }
 
-.medalha-placeholder {
-    width: 112px;
-    height: 112px;
-    margin: 0 auto 16px;
-    padding: 12px;
-    border-radius: 50%;
-    background-color: #fef3c7;
-    border: 3px solid #fbbf24;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    color: #78350f;
-    font-size: 0.75rem;
-    font-weight: 700;
-    line-height: 1.25;
+/* Ícone de conquista na tela de resultado */
+.medalha-img {
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 16px;
+  display: block;
 }
 
 .placar-numero {

@@ -26,12 +26,12 @@
       <article class="coluna-leitura" aria-labelledby="titulo-licao">
         <h1 id="titulo-licao" class="titulo-licao">Necessidade ou desejo?</h1>
 
-        <div
-          class="ilustracao-placeholder"
-          role="img"
-          aria-label="Espaço reservado para ilustração comparando necessidades e desejos">
-          <span>Ilustração</span>
-        </div>
+        <figure class="ilustracao-box">
+          <img
+            src="ilustracao-licao.svg"
+            alt="Ilustração comparando uma necessidade escolar, representada por um caderno verde com selo de aprovação, e um desejo, representado por um fone de ouvido amarelo com relógio."
+            class="ilustracao-img" />
+        </figure>
 
         <div class="texto-microlissao">
           <p>
@@ -128,12 +128,10 @@
     } @else {
     <!-- TELA 2: RESULTADO FINAL -->
     <section class="tela-resultado" aria-labelledby="titulo-resultado">
-      <div
-        class="medalha-placeholder"
-        role="img"
-        aria-label="Espaço reservado para ícone de conquista da microlição">
-        <span>Ícone de conquista</span>
-      </div>
+      <img
+        src="icone-conquista.svg"
+        alt="Medalha amarela com estrela e selo verde simbolizando a conquista da microlição"
+        class="medalha-img" />
 
       <h1 id="titulo-resultado" class="placar-numero">{{ totalAcertos }} de
         3</h1>
