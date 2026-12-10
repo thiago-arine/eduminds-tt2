@@ -1,0 +1,90 @@
+.app-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #ffffff;
+}
+
+.topo {
+    background-color: #0f766e;
+    color: #ffffff;
+}
+
+.topo-conteudo {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 16px 20px 14px;
+}
+
+.marca {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+}
+
+.trilha-info {
+    margin: 2px 0 0;
+    font-size: 0.875rem;
+    color: #e6fffa;
+}
+
+.barra-progresso {
+    width: 100%;
+    height: 6px;
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+.barra-progresso-fill {
+    height: 100%;
+    background-color: #fbbf24;
+    transition: width 0.3s ease;
+}
+
+.container {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 24px 20px 36px;
+    flex: 1;
+}
+
+.layout-licao {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+.titulo-licao {
+    margin: 0 0 16px;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #111827;
+}
+
+.ilustracao-placeholder {
+    width: 100%;
+    min-height: 120px;
+    margin: 0 0 18px;
+    padding: 16px;
+    background-color: #ccfbf1;
+    border: 2px dashed #0f766e;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #064e3b;
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.texto-microlissao p {
+    margin: 0 0 12px;
+    font-size: 0.98rem;
+    color: #1f2933;
+}
+
+.texto-microlissao p:last-child {
+    margin-bottom: 0;
+}
