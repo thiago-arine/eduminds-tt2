@@ -3,7 +3,7 @@
     <div class="topo-conteudo">
       <span class="marca">EduMind$</span>
       <p class="trilha-info">
-        Trilha Primeiros passos - Lição {{ trilhaContinuada ? 4 : 3 }} de 8
+        Trilha Primeiros passos • Lição {{ trilhaContinuada ? 4 : 3 }} de 8
       </p>
     </div>
 
@@ -21,6 +21,7 @@
 
   <main class="container">
     @if (!quizFinalizado) {
+    <!-- TELA 1: LEITURA E QUIZ -->
     <div class="layout-licao">
       <article class="coluna-leitura" aria-labelledby="titulo-licao">
         <h1 id="titulo-licao" class="titulo-licao">Necessidade ou desejo?</h1>
@@ -59,7 +60,7 @@
         </div>
       </article>
 
-      <section class="coluna-quiz" aria-labelledby="indicador-pergunta">
+      <section class="coluna-quiz" aria-label="Quiz de fixação da microlição">
         <p id="indicador-pergunta" class="indicador-pergunta">
           PERGUNTA {{ indiceAtual + 1 }} DE {{ perguntas.length }}
         </p>
@@ -68,8 +69,10 @@
           {{ perguntaAtual.enunciado }}
         </h2>
 
-        <div class="lista-alternativas" role="group"
-          aria-labelledby="enunciado-pergunta">
+        <div
+          class="lista-alternativas"
+          role="group"
+          aria-labelledby="indicador-pergunta enunciado-pergunta">
           @for (alternativa of perguntaAtual.alternativas; track $index) {
           <button
             type="button"
@@ -88,17 +91,20 @@
             @if (respostaSelecionada !== null && $index ===
             perguntaAtual.corretaIndex) {
             <span class="icone-status" aria-hidden="true">✓</span>
+            <span class="sr-only"> — Resposta correta</span>
             } @else if (
             respostaSelecionada === $index && $index !==
             perguntaAtual.corretaIndex
             ) {
             <span class="icone-status" aria-hidden="true">✕</span>
+            <span class="sr-only"> — Sua escolha, incorreta</span>
             }
           </button>
           }
         </div>
 
-        <div class="area-feedback" aria-live="polite">
+        <div class="area-feedback" role="status" aria-live="polite"
+          aria-atomic="true">
           @if (respostaSelecionada !== null) {
           <div
             class="caixa-feedback"
@@ -120,6 +126,7 @@
       </section>
     </div>
     } @else {
+    <!-- TELA 2: RESULTADO FINAL -->
     <section class="tela-resultado" aria-labelledby="titulo-resultado">
       <div
         class="medalha-placeholder"
@@ -132,12 +139,13 @@
         3</h1>
       <p class="placar-subtitulo">acertos no quiz</p>
 
-      <ul class="resumo-respostas">
+      <ul class="resumo-respostas"
+        aria-label="Resumo de acertos e erros por pergunta">
         @for (acertou of respostasUsuario; track $index) {
         <li class="item-resumo">
           <span>Pergunta {{ $index + 1 }}:</span>
           <span [class.texto-acerto]="acertou" [class.texto-erro]="!acertou">
-            {{ acertou ? '✓ acertou' : 'X errou' }}
+            {{ acertou ? '✓ acertou' : '✕ errou' }}
           </span>
         </li>
         }
