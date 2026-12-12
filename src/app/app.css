@@ -310,6 +310,18 @@ button:focus-visible {
     border: 0;
 }
 
+.rodape {
+  text-align: center;
+  padding: 16px 20px;
+  font-size: 0.825rem;
+  color: var(--cor-texto-suave);
+  border-top: 1px solid var(--cor-divisor);
+}
+
+.rodape p {
+  margin: 0;
+}
+
 /* Desktop (largura maior: texto e quiz lado a lado) */
 @media (min-width: 820px) {
     .layout-licao {
