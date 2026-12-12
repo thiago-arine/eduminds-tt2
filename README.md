@@ -1,59 +1,28 @@
-# EdumindsTt2
+# EduMind$ — Tela de Microlição e Relatório de Testes (Desafio Técnico TT-2)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+Solução desenvolvida para a Etapa 2 do **Edital nº 01/2026 (Projeto EduMind$ — Nível TT-2)**, contemplando a tela responsiva da microlição *"Necessidade ou desejo?"* com quiz interativo, boas práticas de acessibilidade e o relatório de defeitos do arquivo `pagina_teste.html`.
 
-## Development server
+- **Aplicação publicada (GitHub Pages):** https://thiago-arine.github.io/eduminds-tt2/
 
-To start a local development server, run:
+---
 
-```bash
-ng serve
-```
+## Instruções para abrir e rodar o projeto
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### Pré-requisitos
+- **Node.js** (versão 20 ou superior) e **npm** instalados.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+### Passo a passo local
+1. Clone este repositório e acesse a pasta do projeto:
+   ```bash
+   git clone [https://github.com/thiago-arine/eduminds-tt2](https://github.com/thiago-arine/eduminds-tt2)
+   cd eduminds-tt2
+   ```
+2. Instale as dependências:
+   ```bash
+   npm install
+   ```
+3. Inicie o servidor de desenvolvimento:
+   ```bash
+   npm start
+   ```
+4. Acesse `http://localhost:4200` no navegador.
