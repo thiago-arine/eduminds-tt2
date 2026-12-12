@@ -1,4 +1,4 @@
-# EduMind$ — Tela de Microlição e Relatório de Testes (Desafio Técnico TT-2)
+# EduMind$ - Tela de Microlição e Relatório de Testes (Desafio Técnico TT-2)
 
 Solução desenvolvida para a Etapa 2 do **Edital nº 01/2026 (Projeto EduMind$ — Nível TT-2)**, contemplando a tela responsiva da microlição *"Necessidade ou desejo?"* com quiz interativo, boas práticas de acessibilidade e o relatório de defeitos do arquivo `pagina_teste.html`.
 
@@ -52,3 +52,75 @@ Foram aplicadas as seguintes práticas de acessibilidade para atender a usuário
   - Textos ocultos visualmente (`.sr-only`) indicando *"Resposta correta"* ou *"Sua escolha, incorreta"*, garantindo que o resultado não dependa apenas da diferenciação por cores ou ícones visuais.
 
 ---
+## Relatório de Testes
+
+Os testes abaixo foram realizados no arquivo `pagina_teste.html`.
+
+### Defeito 1: Quebra de layout e rolagem horizontal em telas de celular
+- **a. Título do problema:** Container com largura fixa impede a adaptação da interface em dispositivos móveis.
+- **b. Passos para reproduzir:**
+  1. Abrir o arquivo `pagina_teste.html` no navegador.
+  2. Pressionar `F12` e ativar a barra de ferramentas de dispositivo (`Ctrl+Shift+M`), selecionando uma largura de celular (ex.: 375 × 667 px).
+- **c. Resultado esperado:** O formulário e os botões devem se ajustar à largura da tela do celular sem gerar barra de rolagem horizontal ou cortar conteúdos.
+- **d. Resultado obtido:** O container mantém largura fixa de `760px`, ultrapassando os limites da tela do celular, exigindo rolagem horizontal e cortando parte dos campos e botões.
+- **e. Gravidade:** Alta
+- **f. Dispositivo ou navegador usado:** Computador - Google Chrome (Modo Responsivo / DevTools em 375×667 px).
+
+### Defeito 2: Cálculo subestima o número de semanas por arredondamento incorreto (`Math.floor`)
+- **a. Título do problema:** Arredondamento para baixo (`Math.floor`) informa menos semanas do que o necessário para atingir a meta.
+- **b. Passos para reproduzir:**
+  1. Abrir o arquivo `pagina_teste.html`.
+  2. No campo "Valor da meta (R$)", digitar `200`.
+  3. No campo "Quanto você guarda por semana (R$)", digitar `30`.
+  4. Clicar no botão **Calcular**.
+- **c. Resultado esperado:** Como $200 \div 30 = 6,66\dots$, o sistema deve arredondar para cima (`Math.ceil`) e informar **7 semanas**, garantindo que o valor total acumulado atinja ou supere R$ 200,00.
+- **d. Resultado obtido:** O sistema exibe *"Guardando R$ 30,00 por semana, você atinge a sua meta em 6 semanas"*, valor insuficiente (em 6 semanas seriam acumulados R$ 180,00).
+- **e. Gravidade:** Alta
+- **f. Dispositivo ou navegador usado:** Computador - Google Chrome.
+
+### Defeito 3: Aceitação de valores iguais a zero ou negativos (divisão por zero / `Infinity`)
+- **a. Título do problema:** Falta de validação para valores menores ou iguais a zero nos campos numéricos.
+- **b. Passos para reproduzir:**
+  1. Abrir o arquivo `pagina_teste.html`.
+  2. Preencher "Valor da meta (R$)" com `200` e "Quanto você guarda por semana (R$)" com `0` (ou um valor negativo como `-20`).
+  3. Clicar no botão **Calcular**.
+- **c. Resultado esperado:** O sistema deve exibir uma mensagem de validação informando que o valor da meta e o depósito semanal devem ser maiores que zero.
+- **d. Resultado obtido:** Ao informar `0` no depósito semanal, o sistema realiza uma divisão por zero e exibe *"em Infinity semanas"*. Ao informar valores negativos, exibe uma quantidade negativa de semanas.
+- **e. Gravidade:** Alta
+- **f. Dispositivo ou navegador usado:** Computador - Google Chrome.
+
+### Defeito 4: Botão "Limpar" não oculta nem apaga o resultado anterior
+- **a. Título do problema:** Ação de limpar formulário mantém a caixa de resultado visível na tela.
+- **b. Passos para reproduzir:**
+  1. Preencher os campos "Nome da meta", "Valor da meta (R$)" e "Quanto você guarda por semana (R$)" com valores válidos (ex.: `Fone`, `200`, `50`).
+  2. Clicar em **Calcular** para exibir a caixa de resultado.
+  3. Clicar no botão **Limpar**.
+- **c. Resultado esperado:** Todos os campos do formulário devem ser esvaziados e a caixa de resultado (`#resultado`) deve ser limpa e ocultada novamente.
+- **d. Resultado obtido:** Os três campos de entrada são esvaziados, mas a caixa com o resultado do cálculo anterior permanece exibida na tela.
+- **e. Gravidade:** Média
+- **f. Dispositivo ou navegador usado:** Computador - Google Chrome.
+
+### Defeito 5: Link "Ver dicas de economia" direciona para página inexistente
+- **a. Título do problema:** Link quebrado para arquivo HTML inexistente (`dicas-de-economia.html`).
+- **b. Passos para reproduzir:**
+  1. Abrir o arquivo `pagina_teste.html`.
+  2. Clicar no link **Ver dicas de economia**, localizado abaixo dos botões do simulador.
+- **c. Resultado esperado:** O usuário deve ser direcionado para uma página válida com dicas de economia ou conteúdo informativo correspondente.
+- **d. Resultado obtido:** O navegador tenta abrir `dicas-de-economia.html` e exibe erro de arquivo/página não encontrada (`404`).
+- **e. Gravidade:** Média
+- **f. Dispositivo ou navegador usado:** Computador - Google Chrome.
+
+---
+
+## Declaração de uso de inteligência artificial
+
+Usei IA neste desafio? ( X ) Sim ( ) Não
+
+| Parte do desafio | Ferramenta de IA (nome e versão) | Para que usei | O que mudei ou conferi depois |
+|---|---|---|---|
+| estrutura da tela | Google Gemini (Gemini 4 Hydrogen) | gerar código inicial do projeto Angular (`app.html` e `app.ts`) | adaptei placeholders para imagens SVG locais, conferi todo o texto da microlição e testei a estrutura no navegador |
+| estilo e responsividade | Google Gemini (Gemini 4 Hydrogen) | revisar e melhorar o código CSS responsivo | solicitei refatoração para variáveis CSS globais no `:root` (`styles.css`) e validei o layout no modo celular e desktop |
+| quiz | Google Gemini (Gemini 4 Hydrogen) | refatorar código da lógica de seleção, bloqueio e pontuação | conferi as 3 perguntas, alternativas e mensagens de feedback conforme o enunciado do edital |
+| acessibilidade | Google Gemini (Gemini 4 Hydrogen) | revisar o código com atributos ARIA e semântica | utilizei apenas (`lang="pt-BR"`, `alt`, `.sr-only` e `aria-live`) e testei a navegação por teclado (`Tab` / `Enter`) |
+| relatório de testes | Google Gemini (Gemini 4 Hydrogen) | revisar o relatório | reproduzi manualmente os 5 cenários no `pagina_teste.html` pelo Chrome e validei cada resultado |
+| README | Google Gemini (Gemini 4 Hydrogen) | reescrever documentação | revisei todas as seções, links do repositório e esta declaração antes do envio |
